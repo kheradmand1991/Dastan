@@ -38,8 +38,8 @@ public class DastanNativePlugin extends Plugin {
         startActivityForResult(call, intent, "folderPicked");
     }
 
-    @ActivityCallback
-    private void folderPicked(PluginCall call, com.getcapacitor.ActivityResult result) {
+@ActivityCallback
+private void folderPicked(PluginCall call, ActivityResult result) {
         if (call == null) return;
         Intent data = result.getData();
         if (result.getResultCode() != android.app.Activity.RESULT_OK || data == null || data.getData() == null) {
