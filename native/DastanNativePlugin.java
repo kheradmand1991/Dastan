@@ -22,6 +22,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import androidx.activity.result.ActivityResult;
 
 @CapacitorPlugin(name = "DastanNative")
 public class DastanNativePlugin extends Plugin {
@@ -40,22 +41,37 @@ public class DastanNativePlugin extends Plugin {
 
 @ActivityCallback
 private void folderPicked(PluginCall call, ActivityResult result) {
-        if (call == null) return;
-        Intent data = result.getData();
-        if (result.getResultCode() != android.app.Activity.RESULT_OK || data == null || data.getData() == null) {
-            call.reject("انتخاب پوشه لغو شد.");
-            return;
-        }
-        Uri tree = data.getData();
-        int flags = data.getFlags() & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-        try {
-            getContext().getContentResolver().takePersistableUriPermission(tree, flags);
-            getContext().getSharedPreferences(PREFS, 0).edit().putString(TREE_URI, tree.toString()).apply();
-            call.resolve(listStories(tree));
-        } catch (Exception e) {
-            call.reject("ذخیره دسترسی پوشه ممکن نشد.", e);
-        }
+    if (call == null) return;
+
+    Intent data = result.getData();
+
+    if (result.getResultCode() != android.app.Activity.RESULT_OK
+            || data == null || data.getData() == null) {
+        call.reject("انتخاب پوشه لغو شد.");
+        return;
     }
+
+    Uri tree = data.getData();
+
+    int flags = data.getFlags()
+            & (Intent.FLAG_GRANT_READ_URI_PERMISSION
+            | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+
+    try {
+        getContext().getContentResolver()
+                .takePersistableUriPermission(tree, flags);
+
+        getContext().getSharedPreferences(PREFS, 0)
+                .edit()
+                .putString(TREE_URI, tree.toString())
+                .apply();
+
+        call.resolve(listStories(tree));
+
+    } catch (Exception e) {
+        call.reject("ذخیره دسترسی پوشه ممکن نشد.", e);
+    }
+}
 
     @PluginMethod
     public void loadStories(PluginCall call) {
