@@ -1,0 +1,6 @@
+{
+  "appId": "org.example.dastan",
+  "appName": "Dastan",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
